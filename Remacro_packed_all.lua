@@ -1,0 +1,1139 @@
+-- Packed by bundle.py  •  2026-12-05 16:17:00
+-- Do not edit — regenerate with:  python bundle.py
+
+local __vfs = {}
+
+__vfs['start.lua'] = [=[
+local _scriptDir   = gg.getFile():match("(.*/)") or ""
+local _moduleCache = {}
+local _moduleLoaded = {}
+loadModule = function(name)
+	local key = name:gsub("^%./", "")
+	if not key:match("%.lua$") then key = key .. ".lua" end
+	local path = _scriptDir .. key
+	if _moduleLoaded[path] then return _moduleCache[path] end
+
+	local ok, chunk = pcall(dofile, path)
+	if not ok then
+		print("Error: module load failed -> "..path)
+		return nil
+	end
+
+	_moduleCache[path] = chunk
+	_moduleLoaded[path] = true
+	return chunk
+end
+
+local _ok, _err = pcall(loadModule, "core/Initialize_allocation.lua")
+if not _ok then
+	gg.alert("Errors: Initialization module missing\n\n" .. tostring(_err))
+	os.exit()
+end
+
+while true do
+	gg.sleep(100)
+	if gg.isVisible(true) then
+		gg.setVisible(false)
+		local lastFunctionMenu = MenuRecordTable[#MenuRecordTable]
+		if lastFunctionMenu then
+			qingzhuo.executeFunction(lastFunctionMenu[1], lastFunctionMenu[2])
+		else
+			main()
+		end
+	end
+end
+
+]=]
+
+__vfs['core/Initialize_allocation.lua'] = [=[
+qingzhuo = {}
+TagVariablesInTheBackgroundOfTheLoopMenu = 0
+MenuRecordTable = {}
+
+
+module_name_list = {
+	"getAllStringsDeep",
+	"base64Encode-base64Decode",
+	"strToHex-hexToStr",
+	"searchNumberModify",
+	"createFolder",
+	"findFunction",
+	"executeFunction",
+	"tableToString",
+	"get_info_getDump"
+}
+
+
+
+loadModule("core/info/info.lua")
+loadModule("core/info/get_info.lua")
+loadModule("core/module/tool/master_control.lua")
+loadModule("core/gui/master_control.lua")
+loadModule("src/languageS.lua")
+loadModule("src/getGameData/getGameStatus.lua")
+loadModule("src/main/main.lua")
+readApplicationGlobalConfiguration()
+qingzhuo.createFolder(info.path.grassroots_path)
+qingzhuo.createFolder(info.path.configs)
+qingzhuo.createFolder(info.path.data)
+qingzhuo.createFolder(info.path.user)
+qingzhuo.createFolder(info.path.offset)
+qingzhuo.createFolder(info.path.mods)
+
+getGameStatus = getGameStatus() or nil
+
+
+
+]=]
+
+__vfs['core/gui/gui_choice.lua'] = [=[
+local original_choice = gg.choice
+function gg.choice(options, selected, header)
+    local tt = {}
+    for i, v in ipairs(options) do
+        tt[i] = info.gui.decorative_symbol .. "\t\t" .. v .. "\t\t" .. info.gui.decorative_symbol
+    end
+    return original_choice(tt, selected, header)
+end
+
+]=]
+
+__vfs['core/gui/gui_multiChoice.lua'] = [=[
+local original_multiChoice = gg.multiChoice
+function gg.multiChoice(options, selected, header)
+    local tt = {}
+    for i, v in ipairs(options) do
+        tt[i] = info.gui.decorative_symbol .. "\t\t" .. v .. "\t\t" .. info.gui.decorative_symbol
+    end
+    return original_multiChoice(tt, selected, header)
+end
+
+]=]
+
+__vfs['core/gui/gui_alert.lua'] = [=[
+local original_alert = gg.alert
+function gg.alert(text, b1, b2, b3)
+    return original_alert(info.gui.decorative_symbol .. "\t" .. tostring(text) .. "\t" .. info.gui.decorative_symbol, b1, b2, b3)
+end
+
+]=]
+
+__vfs['core/gui/gui_print.lua'] = [=[
+local original_print = print
+local markerHash = "8047e5a754b1dafc184ad2c48a8c1f64fa7521984e20bed9fc78fb0bb4fe437b"
+
+function print(...)
+    local args = {...}
+    local out = {}
+    local skipWrap = false
+
+    for _,v in ipairs(args) do
+        local s = tostring(v)
+        if string.find(s, markerHash, 1, true) then
+            skipWrap = true
+            s = string.gsub(s, markerHash, "")
+        end
+        table.insert(out, s)
+    end
+
+    local str = table.concat(out,"\t")
+
+    if not skipWrap then
+        str = info.gui.decorative_symbol .. "\t" .. str .. "\t" .. info.gui.decorative_symbol
+    end
+    original_print(str)
+end
+
+]=]
+
+__vfs['core/gui/gui_prompt.lua'] = [=[
+local original_prompt = gg.prompt
+function gg.prompt(options, defaults, types)
+    local tt = {}
+    for i, v in ipairs(options) do
+        tt[i] = info.gui.decorative_symbol .. "\t\t" .. v .. "\t\t" .. info.gui.decorative_symbol
+    end
+    return original_prompt(tt, defaults, types)
+end
+
+]=]
+
+__vfs['core/gui/gui_toast.lua'] = [=[
+local original_toast = gg.toast
+function gg.toast(text, fast)
+    return original_toast(info.gui.decorative_symbol .. "\t" .. tostring(text) .. "\t" .. info.gui.decorative_symbol, fast)
+end
+
+]=]
+
+__vfs['core/gui/loadGuiSwitchConfig.lua'] = [=[
+function loadGuiSwitchConfig()
+    local cfgTarget = info.path.configs .. "gui_switch.lua"
+    local fileHandle = io.open(cfgTarget, "r")
+    if fileHandle then
+        fileHandle:close()
+        dofile(cfgTarget)
+        return
+    end
+    ENABLE_GUI_TOAST = true
+    ENABLE_GUI_ALERT = true
+    ENABLE_GUI_CHOICE = true
+    ENABLE_GUI_MULTICHOICE = true
+    ENABLE_GUI_PROMPT = true
+    ENABLE_GUI_PRINT = true
+end
+
+]=]
+
+__vfs['core/gui/master_control.lua'] = [=[
+loadModule("core/gui/loadGuiSwitchConfig.lua")
+loadModule("core/gui/readApplicationGlobalConfiguration.lua")
+loadGuiSwitchConfig()
+
+if ENABLE_GUI_TOAST == true then
+    loadModule("core/gui/gui_toast.lua")
+end
+
+if ENABLE_GUI_ALERT == true then
+    loadModule("core/gui/gui_alert.lua")
+end
+
+if ENABLE_GUI_CHOICE == true then
+    loadModule("core/gui/gui_choice.lua")
+end
+
+if ENABLE_GUI_MULTICHOICE == true then
+    loadModule("core/gui/gui_multichoice.lua")
+end
+
+if ENABLE_GUI_PROMPT == true then
+    loadModule("core/gui/gui_prompt.lua")
+end
+
+if ENABLE_GUI_PRINT == true then
+    loadModule("core/gui/gui_print.lua")
+end
+
+]=]
+
+__vfs['core/gui/readApplicationGlobalConfiguration.lua'] = [=[
+function readApplicationGlobalConfiguration()
+    local targetSymbolSavePath = info.path.configs.."decorative_symbol.cfg"
+    local fileHandle = io.open(targetSymbolSavePath,"r")
+    if fileHandle then
+        local loadedSymbolContent = fileHandle:read("*a")
+        fileHandle:close()
+        info.gui.decorative_symbol = loadedSymbolContent
+    else
+        info.gui.decorative_symbol = "⚡"
+    end
+end
+]=]
+
+__vfs['core/info/get_info.lua'] = [=[
+get_info = {
+    processBasic = {
+        pid = 0,
+        processName = "unknown",
+        packageName = "unknown",
+        uid = 0
+    },
+    memoryStatus = {
+        memResident = 0,
+        memVirtual = 0
+    }
+}
+
+]=]
+
+__vfs['core/info/info.lua'] = [=[
+info = {
+   project = {
+       name = "Rebirth:Macro-HCR2",
+       version = "1.0",
+       author = "Qzt",
+       abbreviated_name = "re:macro",
+       internal_version = "c34a046db5a65664bb6cb27436dea64bd537122ealpha_1.0",
+       internal_version_num = "10a"
+   },
+   game = {
+       name = "Hill Climb Racing 2",
+       package = "com.fingersoft.hcr2",
+       lib = "libcocos2dcpp.so",
+       target_version = "1.76.1",
+       memory_region = (gg.REGION_C_DATA | gg.REGION_C_BSS | gg.REGION_CODE_APP),
+       arch = "arm64-v8a"
+   },
+   gui = {
+       decorative_symbol = "⚡",
+       language = "zh_cn"
+   },
+   path = {
+       grassroots_path = "/sdcard/re_macro/",
+       offset = "/sdcard/re_macro/offset/",
+       data = "/sdcard/re_macro/data/",
+       user = "/sdcard/re_macro/user/",
+       configs = "/sdcard/re_macro/configs/",
+       mods = "/sdcard/re_macro/mods/"
+   }
+}
+--qingzhuo.getAllStringsDeep(info)
+
+]=]
+
+__vfs['core/module/tool/master_control.lua'] = [=[
+base_dir = "core/module/tool/qingzhuo/"
+for _, base_name in ipairs(module_name_list) do
+	pcall(loadModule, base_dir .. base_name .. ".lua")
+end
+
+]=]
+
+__vfs['core/module/tool/qingzhuo/base64Encode-base64Decode.lua'] = [=[
+function qingzhuo.base64Encode(str)
+    local CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    local ENC = {}
+    for i = 1, #CHARS do
+        ENC[CHARS:byte(i)] = i - 1
+    end
+    if type(str) ~= "string" then
+        print(L("Error: Encode failed, input must be string type."))
+        return nil
+    end
+    local len = #str
+    local out = {}
+    local i = 1
+    while i <= len do
+        local n = math.min(3, len - i + 1)
+        local b1 = str:byte(i) or 0
+        local b2 = str:byte(i + 1) or 0
+        local b3 = str:byte(i + 2) or 0
+
+        local e1 = b1 >> 2
+        local e2 = ((b1 & 0x03) << 4) | (b2 >> 4)
+        local e3 = ((b2 & 0x0F) << 2) | (b3 >> 6)
+        local e4 = b3 & 0x3F
+
+        out[#out + 1] = CHARS:sub(e1 + 1, e1 + 1)
+        out[#out + 1] = CHARS:sub(e2 + 1, e2 + 1)
+        out[#out + 1] = (n >= 2) and CHARS:sub(e3 + 1, e3 + 1) or "="
+        out[#out + 1] = (n >= 3) and CHARS:sub(e4 + 1, e4 + 1) or "="
+
+        i = i + 3
+    end
+    return table.concat(out)
+end
+
+function qingzhuo.base64Decode(b64)
+    local CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    local ENC = {}
+    for i = 1, #CHARS do
+        ENC[CHARS:byte(i)] = i - 1
+    end
+    if type(b64) ~= "string" then
+        print(L("Error: Decode failed, input must be string type."))
+        return nil
+    end
+
+    b64 = b64:gsub("%s+", "")
+
+    local data = b64:gsub("=+$", "")
+    if #data % 4 == 1 then
+        print(L("Error: Decode failed, invalid base64 length."))
+        return nil
+    end
+
+    local out = {}
+    local acc = 0
+    local bits = 0
+    for i = 1, #data do
+        local c = data:byte(i)
+        local v = ENC[c]
+        if not v then
+            print(L("Error: Decode failed, invalid base64 character."))
+            return nil
+        end
+        acc = (acc << 6) | v
+        bits = bits + 6
+        if bits >= 8 then
+            bits = bits - 8
+            out[#out + 1] = string.char((acc >> bits) & 0xFF)
+        end
+    end
+    return table.concat(out)
+end
+
+]=]
+
+__vfs['core/module/tool/qingzhuo/createFolder.lua'] = [=[
+function qingzhuo.createFolder(s)-- 创建文件夹
+	local s = s
+	if s:sub(#s) ~= "/" then
+		s = s .. "/"
+	end
+	s = s .. ".tmp"
+	gg.saveList(s)
+	os.remove(s)
+end
+]=]
+
+__vfs['core/module/tool/qingzhuo/executeFunction.lua'] = [=[
+qingzhuo.findFunction = qingzhuo.findFunction or loadModule("core/module/tool/qingzhuo/findFunction.lua")
+
+function qingzhuo.executeFunction(funcName, params)
+	local func = qingzhuo.findFunction(funcName)
+	if type(func) == "function" then
+		if params and #params > 0 then
+			return func(table.unpack(params))
+		else
+			return func()
+		end
+	end
+	return false
+end
+
+return qingzhuo.executeFunction
+
+]=]
+
+__vfs['core/module/tool/qingzhuo/findFunction.lua'] = [=[
+function qingzhuo.findFunction(funcName)
+	local target = _G
+	local parts = {}
+	for part in funcName:gmatch("[^.]+") do
+		parts[#parts + 1] = part
+	end
+	for i = 1, #parts - 1 do
+		if target and target[parts[i]] then
+			target = target[parts[i]]
+		else
+			return nil
+		end
+	end
+	return target and target[parts[#parts]]
+end
+
+return qingzhuo.findFunction
+]=]
+
+__vfs['core/module/tool/qingzhuo/getAllStringsDeep.lua'] = [=[
+qingzhuo.getAllStringsDeep = function(t, visited, outArr, _isSubCall)
+    if type(t) ~= "table" then
+        return outArr or ""
+    end
+    visited = visited or {}
+    outArr = outArr or {}
+    if visited[t] then
+        return table.concat(outArr,"\n")
+    end
+    visited[t] = true
+    for k, v in pairs(t) do
+        local vt = type(v)
+        if vt == "table" then
+            qingzhuo.getAllStringsDeep(v, visited, outArr, true)
+        elseif vt == "string" then
+            table.insert(outArr, k.." : "..v)
+        end
+    end
+    local resultStr = table.concat(outArr,"\n")
+    if not _isSubCall then
+       -- print(resultStr)
+    end
+    return resultStr
+end
+
+]=]
+
+__vfs['core/module/tool/qingzhuo/get_info_getDump.lua'] = [=[
+loadModule("core/info/get_info.lua")
+function get_info:getDump()
+    local targetInfo = gg.getTargetInfo()
+    if targetInfo then
+        self.processBasic.pid = targetInfo.pid or 0
+        self.processBasic.processName = targetInfo.processName or "unknown"
+        self.processBasic.packageName = targetInfo.packageName or "unknown"
+        self.processBasic.uid = targetInfo.uid or 0
+        self.memoryStatus.memResident = targetInfo.rss or 0
+        self.memoryStatus.memVirtual = targetInfo.vss or 0
+    else
+        self.processBasic.pid = 0
+        self.processBasic.processName = "unknown"
+        self.processBasic.packageName = "unknown"
+        self.processBasic.uid = 0
+        self.memoryStatus.memResident = 0
+        self.memoryStatus.memVirtual = 0
+    end
+    return qingzhuo.tableToString(self)
+end
+
+]=]
+
+__vfs['core/module/tool/qingzhuo/searchNumberModify.lua'] = [=[
+--[[
+qingzhuo.searchNumberModify(clearSearchList, clearSavedList, memRange, searchValue, searchType, refineValue, refineType, takeCountArg, setNewValue, setNewType)
+参数说明：
+clearSearchList: boolean
+    true = 清空GG搜索结果列表(gg.clearResults())
+    false = 不清空搜索结果列表
+clearSavedList: boolean
+    true = 清空GG保存列表(gg.clearList())
+    false = 不清空保存列表
+memRange: number
+    设置搜索的内存范围，例如 gg.REGION_C_HEAP | gg.REGION_C_ALLOC
+searchValue: string|number
+    gg.searchNumber 使用的搜索目标数值
+searchType: number
+    gg.searchNumber 使用的数据类型，如 gg.TYPE_DWORD、gg.TYPE_FLOAT
+refineValue: nil|string|number
+    改善数值；传入nil代表不执行gg.refineNumber改善操作；有值则执行改善
+refineType: number
+    gg.refineNumber 使用的数据类型，仅refineValue不为nil时生效
+takeCountArg: boolean|number
+    若为true：获取当前全部搜索结果数量(gg.getResultCount())作为读取条数
+    若为false：固定读取100000条结果
+    若为数字：直接使用该数字作为读取结果条数
+setNewValue: string|number
+    gg.editAll 要批量修改成的目标数值
+setNewType: number
+    gg.editAll 批量修改使用的数据类型，如 gg.TYPE_DWORD、gg.TYPE_FLOAT
+
+逻辑流程：
+1. 根据布尔参数决定是否清空搜索列表、保存列表
+2. 设置内存范围，执行 gg.searchNumber 搜索
+3. refineValue不为nil时执行 gg.refineNumber 数值改善
+4. 解析 takeCountArg 得到读取结果条数，调用 gg.getResults 获取结果
+5. 搜索结果不为空时，执行 gg.editAll 批量修改全部结果
+]]
+function qingzhuo.searchNumberModify(clearSearchList, clearSavedList, memRange, searchValue, searchType, refineValue, refineType, takeCountArg, setNewValue, setNewType)
+    if clearSearchList then
+        gg.clearResults()
+    end
+    if clearSavedList then
+        gg.clearList()
+    end
+    gg.setRanges(memRange)
+    gg.searchNumber(searchValue, searchType)
+
+    if refineValue ~= nil then
+        gg.refineNumber(refineValue, refineType)
+    end
+
+    local takeCount
+    if type(takeCountArg) == "boolean" then
+        if takeCountArg then
+            takeCount = gg.getResultCount()
+        else
+            takeCount = 100000
+        end
+    else
+        takeCount = takeCountArg
+    end
+
+    local res = gg.getResults(takeCount)
+    if res and #res > 0 then
+        gg.editAll(setNewValue, setNewType)
+    end
+end
+
+]=]
+
+__vfs['core/module/tool/qingzhuo/strToHex-hexToStr.lua'] = [=[
+function qingzhuo.strToHex(str, reverse)
+    reverse = not not reverse
+    if type(str) ~= "string" then
+        print(L("Error: strToHex failed, input must be string type."))
+        return nil
+    end
+    local bytes = {}
+    for i = 1, #str do
+        bytes[#bytes + 1] = str:byte(i)
+    end
+    if reverse then
+        local tmp = {}
+        for i = #bytes, 1, -1 do
+            tmp[#tmp + 1] = bytes[i]
+        end
+        bytes = tmp
+    end
+    local out = {}
+    for _,b in ipairs(bytes) do
+        out[#out + 1] = string.format("%02X", b)
+    end
+    return table.concat(out)
+end
+
+function qingzhuo.hexToStr(hex, reverse)
+    reverse = not not reverse
+    if type(hex) ~= "string" then
+        print(L("Error: hexToStr failed, input must be string type."))
+        return nil
+    end
+    hex = hex:gsub("%s+", "")
+    if #hex % 2 ~= 0 then
+        print(L("Error: hexToStr failed, hex string length invalid."))
+        return nil
+    end
+    if hex:find("[^0-9A-Fa-f]") then
+        print(L("Error: hexToStr failed, contains invalid hex character."))
+        return nil
+    end
+    local bytes = {}
+    for i = 1, #hex, 2 do
+        local s = hex:sub(i, i + 1)
+        bytes[#bytes + 1] = tonumber(s, 16)
+    end
+    if reverse then
+        local tmp = {}
+        for i = #bytes, 1, -1 do
+            tmp[#tmp + 1] = bytes[i]
+        end
+        bytes = tmp
+    end
+    local out = {}
+    for _,b in ipairs(bytes) do
+        out[#out + 1] = string.char(b)
+    end
+    return table.concat(out)
+end
+
+]=]
+
+__vfs['core/module/tool/qingzhuo/tableToString.lua'] = [=[
+function qingzhuo.tableToString(tbl)
+    local out = ""
+    local function scan(t,prefix)
+        for k,v in pairs(t) do
+            if type(v)=="table" then
+                scan(v,prefix..k..".")
+            else
+                out = out..prefix..k.." : "..tostring(v).."\n"
+            end
+        end
+    end
+    scan(tbl,"")
+    return out
+end
+
+]=]
+
+__vfs['src/languageS.lua'] = [=[
+local FullLocaleText = gg.getLocale()
+local rawLocale = FullLocaleText or ""
+local sysLang = string.lower(rawLocale)
+
+ActiveLanguageCode = sysLang
+--ActiveLanguageCode = "en_us"
+local LANG_CONFIG_PATH = "/sdcard/re_macro/configs/language.cfg"
+
+LanguageResourceSet = {}
+
+local function loadSingleLanguageModule(langCode)
+    local modPath = "src/configs/lang/" .. langCode .. ".lua"
+    local ok, langTable = pcall(loadModule, modPath)
+    if not ok then
+        return false
+    end
+    if type(langTable) ~= "table" then
+        return false
+    end
+    if not LanguageResourceSet[langCode] then
+        LanguageResourceSet[langCode] = {}
+    end
+    for k, v in pairs(langTable) do
+        LanguageResourceSet[langCode][k] = v
+    end
+    return true
+end
+
+local function saveLangConfig(langCode)
+    local f = io.open(LANG_CONFIG_PATH,"w")
+    if not f then return end
+    f:write(langCode)
+    f:close()
+end
+
+local function readLangConfig()
+    local f = io.open(LANG_CONFIG_PATH,"r")
+    if not f then return nil end
+    local content = f:read("*a")
+    f:close()
+    local code = string.match(content,"^%s*(.-)%s*$")
+    if code and code ~= "" then
+        return string.lower(code)
+    end
+    return nil
+end
+
+function setLanguage(langCode)
+    local code = string.lower(langCode)
+    local ok = loadSingleLanguageModule(code)
+    if ok then
+        ActiveLanguageCode = code
+        saveLangConfig(code)
+    end
+end
+
+local function initLanguage()
+    local saved = readLangConfig()
+    local ok = false
+    if saved then
+        ok = loadSingleLanguageModule(saved)
+        if ok then
+            ActiveLanguageCode = saved
+            return
+        end
+    end
+    ok = loadSingleLanguageModule(sysLang)
+    if ok then
+        ActiveLanguageCode = sysLang
+        return
+    end
+end
+
+function L(TranslationKey)
+    local TargetLanguageCode = ActiveLanguageCode
+    local MatchedTranslationTable = LanguageResourceSet[TargetLanguageCode]
+    if type(MatchedTranslationTable)=="table" and MatchedTranslationTable[TranslationKey]~=nil then
+        return MatchedTranslationTable[TranslationKey]
+    end
+    return TranslationKey
+end
+
+initLanguage()
+
+]=]
+
+__vfs['src/configs/lang/en_us.lua'] = [=[
+return {
+    ["Back"] = "Back",
+    ["Back Debug Menu"] = "Back Debug Menu",
+    ["Copied!"] = "Copied!",
+    ["Copy"] = "Copy",
+    ["Debug Area"] = "Debug Area",
+    ["Debugging Hook decorative_stymbol menu"] = "Debugging Hook decorative_stymbol menu",
+    ["Enter Emoji symbol"] = "Enter Emoji symbol",
+    ["Enter the maximum winning streak to be modified:"] = "Enter the maximum winning streak to be modified:",
+    ["Error: Decode failed, input must be string type."] = "Error: Decode failed, input must be string type.",
+    ["Error: Decode failed, invalid base64 character."] = "Error: Decode failed, invalid base64 character.",
+    ["Error: Decode failed, invalid base64 length."] = "Error: Decode failed, invalid base64 length.",
+    ["Error: Encode failed, input must be string type."] = "Error: Encode failed, input must be string type.",
+    ["Error: hexToStr failed, contains invalid hex character."] = "Error: hexToStr failed, contains invalid hex character.",
+    ["Error: hexToStr failed, hex string length invalid."] = "Error: hexToStr failed, hex string length invalid.",
+    ["Error: hexToStr failed, input must be string type."] = "Error: hexToStr failed, input must be string type.",
+    ["Error: strToHex failed, input must be string type."] = "Error: strToHex failed, input must be string type.",
+    ["Exit"] = "Exit",
+    ["GUI Alert"] = "GUI Alert",
+    ["GUI Choice"] = "GUI Choice",
+    ["GUI MultiChoice"] = "GUI MultiChoice",
+    ["GUI Print"] = "GUI Print",
+    ["GUI Prompt"] = "GUI Prompt",
+    ["GUI Toast"] = "GUI Toast",
+    ["Get all info"] = "Get all info",
+    ["Modify decorative_stymbol"] = "Modify decorative_stymbol",
+    ["Modify winning streak"] = "Modify winning streak",
+    ["No Results"] = "No Results",
+    ["There is no record of the highest winning streak yet, so it cannot be modified"] = "There is no record of the highest winning streak yet, so it cannot be modified",
+    ["[Re:macro]Modify winning streak⏫"] = "[Re:macro]Modify winning streak⏫",
+}
+]=]
+
+__vfs['src/configs/lang/ja_jp.lua'] = [=[
+return {
+    ["Back"] = "戻る",
+    ["Back Debug Menu"] = "デバッグメニューへ戻る",
+    ["Copied!"] = "コピー完了",
+    ["Copy"] = "コピー",
+    ["Debug Area"] = "デバッグエリア",
+    ["Debugging Hook decorative_stymbol menu"] = "デバッグ Hook decorative_stymbol メニュー",
+    ["Enter Emoji symbol"] = "絵文字を入力",
+    ["Enter the maximum winning streak to be modified:"] = "変更する最大連勝を入力：",
+    ["Error: Decode failed, input must be string type."] = "エラー：デコード失敗、入力は文字列である必要があります。",
+    ["Error: Decode failed, invalid base64 character."] = "エラー：デコード失敗、無効なBase64文字です。",
+    ["Error: Decode failed, invalid base64 length."] = "エラー：デコード失敗、Base64の長さが不正です。",
+    ["Error: Encode failed, input must be string type."] = "エラー：エンコード失敗、入力は文字列である必要があります。",
+    ["Error: hexToStr failed, contains invalid hex character."] = "エラー：hexToStr 失敗、無効な16進文字が含まれています。",
+    ["Error: hexToStr failed, hex string length invalid."] = "エラー：hexToStr 失敗、16進文字列の長さが不正です。",
+    ["Error: hexToStr failed, input must be string type."] = "エラー：hexToStr 失敗、入力は文字列である必要があります。",
+    ["Error: strToHex failed, input must be string type."] = "エラー：strToHex 失敗、入力は文字列である必要があります。",
+    ["Exit"] = "終了",
+    ["GUI Alert"] = "GUI Alert",
+    ["GUI Choice"] = "GUI Choice",
+    ["GUI MultiChoice"] = "GUI MultiChoice",
+    ["GUI Print"] = "GUI Print",
+    ["GUI Prompt"] = "GUI Prompt",
+    ["GUI Toast"] = "GUI Toast",
+    ["Get all info"] = "全情報を取得",
+    ["Modify decorative_stymbol"] = "decorative_stymbol を変更",
+    ["Modify winning streak"] = "連勝を変更",
+    ["No Results"] = "結果なし",
+    ["There is no record of the highest winning streak yet, so it cannot be modified"] = "最高連勝の記録がまだ存在しないため変更できません",
+    ["[Re:macro]Modify winning streak⏫"] = "[Re:macro]連勝を変更⏫"
+}
+
+]=]
+
+__vfs['src/configs/lang/zh_cn.lua'] = [=[
+return {
+    ["Back"] = "返回",
+    ["Back Debug Menu"] = "返回调试菜单",
+    ["Copied!"] = "复制成功",
+    ["Copy"] = "复制",
+    ["Debug Area"] = "调试区",
+    ["Debugging Hook decorative_stymbol menu"] = "调试 Hook decorative_stymbol 菜单",
+    ["Enter Emoji symbol"] = "输入表情符号",
+    ["Enter the maximum winning streak to be modified:"] = "输入要修改的最高连胜：",
+    ["Error: Decode failed, input must be string type."] = "错误：解码失败，输入必须为字符串",
+    ["Error: Decode failed, invalid base64 character."] = "错误：解码失败，存在非法 Base64 字符",
+    ["Error: Decode failed, invalid base64 length."] = "错误：解码失败，Base64 长度不合法",
+    ["Error: Encode failed, input must be string type."] = "错误：编码失败，输入必须为字符串",
+    ["Error: hexToStr failed, contains invalid hex character."] = "错误：hexToStr 失败，存在非法字符",
+    ["Error: hexToStr failed, hex string length invalid."] = "错误：hexToStr 失败，长度无效",
+    ["Error: hexToStr failed, input must be string type."] = "错误：hexToStr 失败，输入必须为字符串",
+    ["Error: strToHex failed, input must be string type."] = "错误：strToHex 失败，输入必须为字符串",
+    ["Exit"] = "退出",
+    ["GUI Alert"] = "弹窗提示",
+    ["GUI Choice"] = "单选框",
+    ["GUI MultiChoice"] = "多选框",
+    ["GUI Print"] = "界面输出",
+    ["GUI Prompt"] = "输入框",
+    ["GUI Toast"] = "悬浮提示",
+    ["Get all info"] = "获取全部信息",
+    ["Modify decorative_stymbol"] = "修改 decorative_stymbol",
+    ["Modify winning streak"] = "修改连胜",
+    ["No Results"] = "无结果",
+    ["There is no record of the highest winning streak yet, so it cannot be modified"] = "暂无最高连胜记录，无法修改",
+    ["[Re:macro]Modify winning streak⏫"] = "[Re:macro]修改连胜⏫"
+}
+
+]=]
+
+__vfs['src/configs/lang/zh_tw.lua'] = [=[
+return {
+    ["Back"] = "返回",
+    ["Back Debug Menu"] = "返回除錯選單",
+    ["Copied!"] = "複製成功",
+    ["Copy"] = "複製",
+    ["Debug Area"] = "除錯區",
+    ["Debugging Hook decorative_stymbol menu"] = "除錯 Hook decorative_stymbol 選單",
+    ["Enter Emoji symbol"] = "輸入表情符號",
+    ["Enter the maximum winning streak to be modified:"] = "輸入要修改的最高連勝：",
+    ["Error: Decode failed, input must be string type."] = "錯誤：解碼失敗，輸入必須為字串",
+    ["Error: Decode failed, invalid base64 character."] = "錯誤：解碼失敗，存在非法 Base64 字元",
+    ["Error: Decode failed, invalid base64 length."] = "錯誤：解碼失敗，Base64 長度不合法",
+    ["Error: Encode failed, input must be string type."] = "錯誤：編碼失敗，輸入必須為字串",
+    ["Error: hexToStr failed, contains invalid hex character."] = "錯誤：hexToStr 失敗，存在非法字元",
+    ["Error: hexToStr failed, hex string length invalid."] = "錯誤：hexToStr 失敗，長度無效",
+    ["Error: hexToStr failed, input must be string type."] = "錯誤：hexToStr 失敗，輸入必須為字串",
+    ["Error: strToHex failed, input must be string type."] = "錯誤：strToHex 失敗，輸入必須為字串",
+    ["Exit"] = "離開",
+    ["GUI Alert"] = "彈窗提示",
+    ["GUI Choice"] = "單選框",
+    ["GUI MultiChoice"] = "多選框",
+    ["GUI Print"] = "介面輸出",
+    ["GUI Prompt"] = "輸入框",
+    ["GUI Toast"] = "浮動提示",
+    ["Get all info"] = "取得全部資訊",
+    ["Modify decorative_stymbol"] = "修改 decorative_stymbol",
+    ["Modify winning streak"] = "修改連勝",
+    ["No Results"] = "無結果",
+    ["There is no record of the highest winning streak yet, so it cannot be modified"] = "尚無最高連勝紀錄，無法修改",
+    ["[Re:macro]Modify winning streak⏫"] = "[Re:macro]修改連勝⏫"
+}
+
+]=]
+
+__vfs['src/configs/link/link_game.lua'] = [=[
+link = {
+    game = {
+        hcr2_download_link = "https://play.google.com/store/apps/details?id=com.fingersoft.hcr2",
+    }
+}
+]=]
+
+__vfs['src/function/_Exit.lua'] = [=[
+function _Exit()
+    print(L([[
+Re:Macro
+🤯author:]]) .. info.project.author..
+L([[   
+🐧Q:3691644708
+]]),"8047e5a754b1dafc184ad2c48a8c1f64fa7521984e20bed9fc78fb0bb4fe437b")
+    os.exit()
+end
+]=]
+
+__vfs['src/function/_debugAreaTool.lua'] = [=[
+function _debugAreaTool()
+    local sub_menu = {
+        {name = L("Debugging Hook decorative_stymbol menu"), functions = "_debuggingHook_decorative_stymbol_menu"},
+        {name = L("Modify decorative_stymbol"), functions = "_modify_decorative_stymbol"},
+        {name = L("Get all info"), functions = "_getAll_info"},
+    }
+    local top = MenuRecordTable[#MenuRecordTable]
+    if not (top and top[1] == "_debugAreaTool") then
+        table.insert(MenuRecordTable,{"_debugAreaTool"})
+    end
+    local itemList = {}
+    for _,v in ipairs(sub_menu) do
+        table.insert(itemList,v.name)
+    end
+    table.insert(itemList,L("Back"))
+    local sel = gg.choice(itemList,0,"")
+    if sel == #itemList then
+        table.remove(MenuRecordTable)
+        return main()
+    end
+    if sel then
+        local target = sub_menu[sel]
+        if target and target.functions then
+            local path = "src/function/_debugAreaTool/"..target.functions..".lua"
+            local ok = pcall(loadModule,path)
+            if ok and type(_G[target.functions]) == "function" then
+                _G[target.functions]()
+            end
+        end
+    end
+end
+
+]=]
+
+__vfs['src/function/_modifyWinningStreak.lua'] = [=[
+loadModule("src/function/_modifyWinningStreakConfig.lua")
+function _modifyWinningStreak()
+    local structPtr = getGameStatus
+    if not structPtr or structPtr == 0 then return main() end
+    local streakData = readStreakData(structPtr)
+    if not streakData then return main() end
+    if streakData.maxPtr == 0 then
+        gg.alert(L("There is no record of the highest winning streak yet, so it cannot be modified"))
+        return main()
+    end
+    local input = gg.prompt({L("Enter the maximum winning streak to be modified:")}, {"0"}, {"number"})
+    if not input then return main() end
+    modifyMaxStreak(streakData, input[1])
+end
+
+]=]
+
+__vfs['src/function/_modifyWinningStreakConfig.lua'] = [=[
+function readStreakData(structPtr)
+    if not structPtr or structPtr == 0 then return nil end
+    local streakData = {
+        key = gg.getValues({{address = structPtr + 0x6AC, flags = 4}})[1].value or 0,
+        curPtr = gg.getValues({{address = structPtr + 0x768, flags = 32}})[1].value or 0,
+        maxPtr = gg.getValues({{address = structPtr + 0x770, flags = 32}})[1].value or 0
+    }
+    streakData.curVal = streakData.curPtr ~= 0 and (gg.getValues({{address = streakData.curPtr + 0x1C, flags = 4}})[1].value or 0) or 0
+    streakData.maxVal = streakData.maxPtr ~= 0 and (gg.getValues({{address = streakData.maxPtr + 0x1C, flags = 4}})[1].value or 0) or 0
+    return streakData
+end
+
+function modifyMaxStreak(streakData, newNum)
+    if not streakData or streakData.maxPtr == 0 then return false end
+    local num = math.min(2147483647, math.max(0, math.floor(newNum or 0)))
+    gg.setValues({
+        {address = streakData.maxPtr + 0x18, flags = 4, value = streakData.key},
+        {address = streakData.maxPtr + 0x1C, flags = 4, value = num},
+        {address = streakData.maxPtr + 0x20, flags = 4, value = 0},
+        {address = streakData.maxPtr + 0x24, flags = 4, value = 0}
+    })
+    return true
+end
+]=]
+
+__vfs['src/function/_debugAreaTool/_debuggingHook_decorative_stymbol_menu.lua'] = [=[
+function _debuggingHook_decorative_stymbol_menu()
+    local sub_menu = {
+        {name = L("GUI Toast") .. " : " .. tostring(ENABLE_GUI_TOAST), functions = "_ENABLE_GUI_TOAST"},
+        {name = L("GUI Alert") .. " : " .. tostring(ENABLE_GUI_ALERT), functions = "_ENABLE_GUI_ALERT"},
+        {name = L("GUI Choice") .. " : " .. tostring(ENABLE_GUI_CHOICE), functions = "_ENABLE_GUI_CHOICE"},
+        {name = L("GUI MultiChoice") .. " : " .. tostring(ENABLE_GUI_MULTICHOICE), functions = "_ENABLE_GUI_MULTICHOICE"},
+        {name = L("GUI Prompt") .. " : " .. tostring(ENABLE_GUI_PROMPT), functions = "_ENABLE_GUI_PROMPT"},
+        {name = L("GUI Print") .. " : " .. tostring(ENABLE_GUI_PRINT), functions = "_ENABLE_GUI_PRINT"},
+    }
+    local top = MenuRecordTable[#MenuRecordTable]
+    if not (top and top[1] == "_debuggingHook_decorative_stymbol_menu") then
+        table.insert(MenuRecordTable,{"_debuggingHook_decorative_stymbol_menu"})
+    end
+    local itemList = {}
+    for _,v in ipairs(sub_menu) do
+        table.insert(itemList,v.name)
+    end
+    table.insert(itemList,L("Back"))
+    local sel = gg.choice(itemList,0,"")
+    if sel == #itemList then
+        table.remove(MenuRecordTable)
+        return _debugAreaTool()
+    end
+    if sel then
+        local target = sub_menu[sel]
+        if target and target.functions then
+            local varName = target.functions:sub(2)
+            _G[varName] = not _G[varName]
+            local cfgPath = info.path.configs .. "gui_switch.lua"
+            local f = io.open(cfgPath, "w")
+            if f then
+                local content = string.format(
+[[ENABLE_GUI_TOAST = %s
+ENABLE_GUI_ALERT = %s
+ENABLE_GUI_CHOICE = %s
+ENABLE_GUI_MULTICHOICE = %s
+ENABLE_GUI_PROMPT = %s
+ENABLE_GUI_PRINT = %s
+]],
+tostring(ENABLE_GUI_TOAST),
+tostring(ENABLE_GUI_ALERT),
+tostring(ENABLE_GUI_CHOICE),
+tostring(ENABLE_GUI_MULTICHOICE),
+tostring(ENABLE_GUI_PROMPT),
+tostring(ENABLE_GUI_PRINT)
+                )
+                f:write(content)
+                f:close()
+            end
+        end
+        _debuggingHook_decorative_stymbol_menu()
+    end
+end
+
+]=]
+
+__vfs['src/function/_debugAreaTool/_getAll_info.lua'] = [=[
+function _getAll_info()
+local info_text = qingzhuo.getAllStringsDeep(info) .. "\n\n" .. get_info:getDump()
+local info_menu = gg.alert(info_text, L("Back Debug Menu"), L("Copy"))
+  if info_menu == 2 then
+    gg.copyText(info_text)
+    gg.toast(L("Copied!"))
+  else
+    return _debugAreaTool()
+  end
+end
+]=]
+
+__vfs['src/function/_debugAreaTool/_modify_decorative_stymbol.lua'] = [=[
+function _modify_decorative_stymbol()
+    local input = gg.prompt({L("Enter Emoji symbol")},{info.gui.decorative_symbol},{"text"})
+    if not input then
+        return _debugAreaTool()
+    end
+    local emojiVal = input[1]
+    if not emojiVal or emojiVal == "" then
+        return _debugAreaTool()
+    end
+    info.gui.decorative_symbol = emojiVal
+    local targetSymbolSavePath = info.path.configs.."decorative_symbol.cfg"
+    local fileHandle = io.open(targetSymbolSavePath,"w")
+    if fileHandle then
+        fileHandle:write(emojiVal)
+        fileHandle:close()
+    end
+end
+
+
+
+]=]
+
+__vfs['src/getGameData/getGameStatus.lua'] = [=[
+function getGameStatus()
+	gg.clearResults()
+	local gameStatusRange = { gg.REGION_C_ALLOC, gg.REGION_OTHER }
+	local baseGameStatus = 0
+	for i = 1, 2 do
+		gg.setRanges(gameStatusRange[i])
+		gg.searchNumber(":startup_count", 1)
+		gg.refineNumber(":s", 1)
+		local getResult = gg.getResults(gg.getResultsCount())
+		gg.clearResults()
+		if #getResult > 0 then
+			local getFirstPointer = gg.getValues({ { address = (getResult[1].address - 0x1) + 0x20, flags = 32 } })[1].value
+			baseGameStatus = getFirstPointer + 0x10
+			break
+		elseif #getResult == 0 and i == 2 then
+			gg.alert(L("No Results"))
+			baseGameStatus = 0
+		end
+	end
+	if baseGameStatus == 0 then
+		return 0
+	end
+	local getPointer = gg.getValues({ { address = baseGameStatus + 0x70, flags = 32 } })
+	return getPointer[1].value
+end
+
+]=]
+
+__vfs['src/main/main.lua'] = [=[
+function main()
+    local main_menu = {
+        {name = L("Debug Area"), functions = "_debugAreaTool"},
+        {name = L("Modify winning streak"), functions = "_modifyWinningStreak"},
+        {name = L("Exit"), functions = "_Exit"},
+    }
+    local top = MenuRecordTable[#MenuRecordTable]
+    if not (top and top[1] == "main") then
+        table.insert(MenuRecordTable,{"main"})
+    end
+    local itemList = {}
+    for _,v in ipairs(main_menu) do
+        table.insert(itemList,v.name)
+    end
+    local sel = gg.choice(itemList,0,L("[Re:macro]Modify winning streak⏫"))
+    if sel then
+        local target = main_menu[sel]
+        if target and target.functions then
+            local path = "src/function/"..target.functions..".lua"
+            local ok = pcall(loadModule,path)
+            if ok and type(_G[target.functions]) == "function" then
+                _G[target.functions]()
+            end
+        end
+    end
+end
+
+
+
+]=]
+
+
+local _scriptDir   = gg.getFile():match("(.*/)") or ""
+local _moduleCache = {}
+local _moduleLoaded = {}
+
+loadModule = function(name)
+	local key = name:gsub("^%./", "")
+	if not key:match("%.lua$") then key = key .. ".lua" end
+	local path = key
+
+	if _moduleLoaded[path] then
+		return _moduleCache[path]
+	end
+
+	if __vfs[path] then
+		local chunk, err = load(__vfs[path], "vfs:"..path)
+		if not chunk then
+			print("VFS load error: "..tostring(err))
+			return nil
+		end
+		local ret = chunk()
+		_moduleCache[path] = ret
+		_moduleLoaded[path] = true
+		return ret
+	end
+
+	local diskPath = _scriptDir .. path
+	local ok, chunkRet = pcall(dofile, diskPath)
+	if not ok then
+		return nil
+	end
+	_moduleCache[path] = chunkRet
+	_moduleLoaded[path] = true
+	return chunkRet
+end
+
+
+local entry = __vfs["start.lua"]
+local main_chunk = load(entry, "vfs:start.lua")
+if main_chunk then
+    main_chunk()
+end

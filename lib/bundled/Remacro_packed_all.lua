@@ -1,4 +1,4 @@
--- Packed by bundle.py  •  2026-12-05 16:17:00
+-- Packed by bundle.py  •  2026-12-05 23:01:04
 -- Do not edit — regenerate with:  python bundle.py
 
 local __vfs = {}
@@ -86,6 +86,14 @@ getGameStatus = getGameStatus() or nil
 
 ]=]
 
+__vfs['core/gui/gui_alert.lua'] = [=[
+local original_alert = gg.alert
+function gg.alert(text, b1, b2, b3)
+    return original_alert(info.gui.decorative_symbol .. "\t" .. tostring(text) .. "\t" .. info.gui.decorative_symbol, b1, b2, b3)
+end
+
+]=]
+
 __vfs['core/gui/gui_choice.lua'] = [=[
 local original_choice = gg.choice
 function gg.choice(options, selected, header)
@@ -106,14 +114,6 @@ function gg.multiChoice(options, selected, header)
         tt[i] = info.gui.decorative_symbol .. "\t\t" .. v .. "\t\t" .. info.gui.decorative_symbol
     end
     return original_multiChoice(tt, selected, header)
-end
-
-]=]
-
-__vfs['core/gui/gui_alert.lua'] = [=[
-local original_alert = gg.alert
-function gg.alert(text, b1, b2, b3)
-    return original_alert(info.gui.decorative_symbol .. "\t" .. tostring(text) .. "\t" .. info.gui.decorative_symbol, b1, b2, b3)
 end
 
 ]=]
@@ -703,14 +703,22 @@ initLanguage()
 
 ]=]
 
+__vfs['src/configs/lang/de_de.lua'] = [=[
+
+]=]
+
 __vfs['src/configs/lang/en_us.lua'] = [=[
+
 return {
     ["Back"] = "Back",
     ["Back Debug Menu"] = "Back Debug Menu",
     ["Copied!"] = "Copied!",
     ["Copy"] = "Copy",
+    ["Custom vehicle tick"] = "Custom vehicle tick",
     ["Debug Area"] = "Debug Area",
     ["Debugging Hook decorative_stymbol menu"] = "Debugging Hook decorative_stymbol menu",
+    ["Disabled Fake Vip"] = "Disabled Fake Vip",
+    ["Enabled Fake Vip"] = "Enabled Fake Vip",
     ["Enter Emoji symbol"] = "Enter Emoji symbol",
     ["Enter the maximum winning streak to be modified:"] = "Enter the maximum winning streak to be modified:",
     ["Error: Decode failed, input must be string type."] = "Error: Decode failed, input must be string type.",
@@ -722,19 +730,35 @@ return {
     ["Error: hexToStr failed, input must be string type."] = "Error: hexToStr failed, input must be string type.",
     ["Error: strToHex failed, input must be string type."] = "Error: strToHex failed, input must be string type.",
     ["Exit"] = "Exit",
+    ["Failed to acquire memory address"] = "Failed to acquire memory address",
+    ["Fake Vip Unlock Succes!"] = "Fake Vip Unlock Succes!",
     ["GUI Alert"] = "GUI Alert",
     ["GUI Choice"] = "GUI Choice",
     ["GUI MultiChoice"] = "GUI MultiChoice",
     ["GUI Print"] = "GUI Print",
     ["GUI Prompt"] = "GUI Prompt",
     ["GUI Toast"] = "GUI Toast",
+    ["Game Data Area 1"] = "Game Data Area 1",
+    ["Game Data Area 1\nPlease select a function"] = "Game Data Area 1\nPlease select a function",
     ["Get all info"] = "Get all info",
+    ["Github project link: "] = "Github project link: ",
     ["Modify decorative_stymbol"] = "Modify decorative_stymbol",
     ["Modify winning streak"] = "Modify winning streak",
     ["No Results"] = "No Results",
+    ["Please enter vehicle tick"] = "Please enter vehicle tick",
+    ["Please select the switch option(_getFakeVipMenu)"] = "Please select the switch option(_getFakeVipMenu)",
+    ["Pointer not found!"] = "Pointer not found!",
     ["There is no record of the highest winning streak yet, so it cannot be modified"] = "There is no record of the highest winning streak yet, so it cannot be modified",
     ["[Re:macro]Modify winning streak⏫"] = "[Re:macro]Modify winning streak⏫",
 }
+]=]
+
+__vfs['src/configs/lang/es_es.lua'] = [=[
+
+]=]
+
+__vfs['src/configs/lang/fr_fr.lua'] = [=[
+
 ]=]
 
 __vfs['src/configs/lang/ja_jp.lua'] = [=[
@@ -772,6 +796,55 @@ return {
 
 ]=]
 
+__vfs['src/configs/lang/ko_kr.lua'] = [=[
+return {
+    ["Back"] = "뒤로",
+    ["Back Debug Menu"] = "디버그 메뉴로 돌아가기",
+    ["Copied!"] = "복사되었습니다!",
+    ["Copy"] = "복사",
+    ["Custom vehicle tick"] = "사용자 지정 차량 틱",
+    ["Debug Area"] = "디버그 영역",
+    ["Debugging Hook decorative_stymbol menu"] = "decorative_stymbol 후크 디버그 메뉴",
+    ["Disabled Fake Vip"] = "가짜 VIP 비활성화됨",
+    ["Enabled Fake Vip"] = "가짜 VIP 활성화됨",
+    ["Enter Emoji symbol"] = "이모티콘 입력",
+    ["Enter the maximum winning streak to be modified:"] = "수정할 최대 연승 횟수를 입력하세요:",
+    ["Error: Decode failed, input must be string type."] = "오류: 디코딩 실패, 입력은 문자열이어야 합니다.",
+    ["Error: Decode failed, invalid base64 character."] = "오류: 디코딩 실패, 유효하지 않은 base64 문자입니다.",
+    ["Error: Decode failed, invalid base64 length."] = "오류: 디코딩 실패, base64 길이가 유효하지 않습니다.",
+    ["Error: Encode failed, input must be string type."] = "오류: 인코딩 실패, 입력은 문자열이어야 합니다.",
+    ["Error: hexToStr failed, contains invalid hex character."] = "오류: hexToStr 실패, 유효하지 않은 16진수 문자가 포함되어 있습니다.",
+    ["Error: hexToStr failed, hex string length invalid."] = "오류: hexToStr 실패, 16진수 문자열 길이가 유효하지 않습니다.",
+    ["Error: hexToStr failed, input must be string type."] = "오류: hexToStr 실패, 입력은 문자열이어야 합니다.",
+    ["Error: strToHex failed, input must be string type."] = "오류: strToHex 실패, 입력은 문자열이어야 합니다.",
+    ["Exit"] = "종료",
+    ["Failed to acquire memory address"] = "메모리 주소 가져오기 실패",
+    ["Fake Vip Unlock Succes!"] = "가짜 VIP 잠금 해제 성공!",
+    ["GUI Alert"] = "GUI 알림",
+    ["GUI Choice"] = "GUI 선택",
+    ["GUI MultiChoice"] = "GUI 다중 선택",
+    ["GUI Print"] = "GUI 출력",
+    ["GUI Prompt"] = "GUI 입력 요청",
+    ["GUI Toast"] = "GUI 토스트",
+    ["Game Data Area 1"] = "게임 데이터 영역 1",
+    ["Game Data Area 1\nPlease select a function"] = "게임 데이터 영역 1\n기능을 선택하세요",
+    ["Get all info"] = "모든 정보 가져오기",
+    ["Github project link: "] = "Github 프로젝트 링크: ",
+    ["Modify decorative_stymbol"] = "decorative_stymbol 수정",
+    ["Modify winning streak"] = "연승 횟수 수정",
+    ["No Results"] = "결과 없음",
+    ["Please enter vehicle tick"] = "차량 틱을 입력하세요",
+    ["Please select the switch option(_getFakeVipMenu)"] = "전환 옵션을 선택하세요(_getFakeVipMenu)",
+    ["Pointer not found!"] = "포인터를 찾을 수 없습니다!",
+    ["There is no record of the highest winning streak yet, so it cannot be modified"] = "최대 연승 기록이 아직 없어 수정할 수 없습니다",
+    ["[Re:macro]Modify winning streak⏫"] = "[Re:macro]연승 횟수 수정⏫"
+}
+]=]
+
+__vfs['src/configs/lang/ru_ru.lua'] = [=[
+
+]=]
+
 __vfs['src/configs/lang/zh_cn.lua'] = [=[
 return {
     ["Back"] = "返回",
@@ -804,6 +877,10 @@ return {
     ["There is no record of the highest winning streak yet, so it cannot be modified"] = "暂无最高连胜记录，无法修改",
     ["[Re:macro]Modify winning streak⏫"] = "[Re:macro]修改连胜⏫"
 }
+
+]=]
+
+__vfs['src/configs/lang/zh_hk.lua'] = [=[
 
 ]=]
 
@@ -846,20 +923,15 @@ __vfs['src/configs/link/link_game.lua'] = [=[
 link = {
     game = {
         hcr2_download_link = "https://play.google.com/store/apps/details?id=com.fingersoft.hcr2",
+        Mygithub_project_link = "https://github.com/qztion/Rebirth-Macro-HCR2"
     }
 }
 ]=]
 
-__vfs['src/function/_Exit.lua'] = [=[
-function _Exit()
-    print(L([[
-Re:Macro
-🤯author:]]) .. info.project.author..
-L([[   
-🐧Q:3691644708
-]]),"8047e5a754b1dafc184ad2c48a8c1f64fa7521984e20bed9fc78fb0bb4fe437b")
-    os.exit()
-end
+__vfs['src/function/ownVehicleTickValues.lua'] = [=[
+ownVehicleTickValues = {
+    -1.3333332539, -1.2, -1.1, -1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1
+}
 ]=]
 
 __vfs['src/function/_debugAreaTool.lua'] = [=[
@@ -897,48 +969,20 @@ end
 
 ]=]
 
-__vfs['src/function/_modifyWinningStreak.lua'] = [=[
-loadModule("src/function/_modifyWinningStreakConfig.lua")
-function _modifyWinningStreak()
-    local structPtr = getGameStatus
-    if not structPtr or structPtr == 0 then return main() end
-    local streakData = readStreakData(structPtr)
-    if not streakData then return main() end
-    if streakData.maxPtr == 0 then
-        gg.alert(L("There is no record of the highest winning streak yet, so it cannot be modified"))
-        return main()
-    end
-    local input = gg.prompt({L("Enter the maximum winning streak to be modified:")}, {"0"}, {"number"})
-    if not input then return main() end
-    modifyMaxStreak(streakData, input[1])
+__vfs['src/function/_Exit.lua'] = [=[
+function _Exit()
+    print(L([[
+Re:Macro
+🤯author:]]) .. info.project.author..
+L([[   
+🐧Q:3691644708
+]]),"8047e5a754b1dafc184ad2c48a8c1f64fa7521984e20bed9fc78fb0bb4fe437b")
+    os.exit()
 end
-
 ]=]
 
-__vfs['src/function/_modifyWinningStreakConfig.lua'] = [=[
-function readStreakData(structPtr)
-    if not structPtr or structPtr == 0 then return nil end
-    local streakData = {
-        key = gg.getValues({{address = structPtr + 0x6AC, flags = 4}})[1].value or 0,
-        curPtr = gg.getValues({{address = structPtr + 0x768, flags = 32}})[1].value or 0,
-        maxPtr = gg.getValues({{address = structPtr + 0x770, flags = 32}})[1].value or 0
-    }
-    streakData.curVal = streakData.curPtr ~= 0 and (gg.getValues({{address = streakData.curPtr + 0x1C, flags = 4}})[1].value or 0) or 0
-    streakData.maxVal = streakData.maxPtr ~= 0 and (gg.getValues({{address = streakData.maxPtr + 0x1C, flags = 4}})[1].value or 0) or 0
-    return streakData
-end
+__vfs['src/function/_gameDataArea1.lua'] = [=[
 
-function modifyMaxStreak(streakData, newNum)
-    if not streakData or streakData.maxPtr == 0 then return false end
-    local num = math.min(2147483647, math.max(0, math.floor(newNum or 0)))
-    gg.setValues({
-        {address = streakData.maxPtr + 0x18, flags = 4, value = streakData.key},
-        {address = streakData.maxPtr + 0x1C, flags = 4, value = num},
-        {address = streakData.maxPtr + 0x20, flags = 4, value = 0},
-        {address = streakData.maxPtr + 0x24, flags = 4, value = 0}
-    })
-    return true
-end
 ]=]
 
 __vfs['src/function/_debugAreaTool/_debuggingHook_decorative_stymbol_menu.lua'] = [=[
@@ -1011,6 +1055,17 @@ local info_menu = gg.alert(info_text, L("Back Debug Menu"), L("Copy"))
 end
 ]=]
 
+__vfs['src/function/_debugAreaTool/_Github_project_repository.lua'] = [=[
+function _Github_project_repository()
+    local link_menu = gg.alert(L("Github project link: ") .. link.main_link.Mygithub_project_link, L("Copy"), L("Back Debug Menu"))
+    if link_menu == 1 then 
+        gg.copyText(link.main_link.Mygithub_project_link)
+    else
+        return _debugAreaTool()
+    end
+end
+]=]
+
 __vfs['src/function/_debugAreaTool/_modify_decorative_stymbol.lua'] = [=[
 function _modify_decorative_stymbol()
     local input = gg.prompt({L("Enter Emoji symbol")},{info.gui.decorative_symbol},{"text"})
@@ -1032,6 +1087,206 @@ end
 
 
 
+]=]
+
+__vfs['src/function/_gameDataArea1/_getFakeVipMenu.lua'] = [=[
+function _getFakeVipMenu()
+    local sub_menu = {
+        {name = L("Enabled Fake Vip"), functions = "_getFakeVip_enabled"},
+        {name = L("Disabled Fake Vip"), functions = "_getFakeVip_disabled"},
+    }
+    local top = MenuRecordTable[#MenuRecordTable]
+    if not (top and top[1] == "_getFakeVipMenu") then
+        table.insert(MenuRecordTable,{"_getFakeVipMenu"})
+    end
+    local itemList = {}
+    for _,v in ipairs(sub_menu) do
+        table.insert(itemList,v.name)
+    end
+    table.insert(itemList,L("Back"))
+    local sel = gg.choice(itemList,0,L("Please select the switch option(_getFakeVipMenu)"))
+    if sel == #itemList then
+        table.remove(MenuRecordTable)
+        return _gameDataArea1()
+    end
+    if sel then
+        local target = sub_menu[sel]
+        if target and target.functions then
+            local path = "src/function/_getFakeVipMenu/"..target.functions..".lua"
+            local ok = pcall(loadModule,path)
+            if ok and type(_G[target.functions]) == "function" then
+                _G[target.functions]()
+            end
+        end
+    end
+end
+
+]=]
+
+__vfs['src/function/_gameDataArea1/_modifyWinningStreak.lua'] = [=[
+loadModule("src/function/_modifyWinningStreakConfig.lua")
+function _modifyWinningStreak()
+    local structPtr = getGameStatus
+    if not structPtr or structPtr == 0 then return _gameDataArea1() end
+    local streakData = readStreakData(structPtr)
+    if not streakData then return _gameDataArea1() end
+    if streakData.maxPtr == 0 then
+        gg.alert(L("There is no record of the highest winning streak yet, so it cannot be modified"))
+        return _gameDataArea1()
+    end
+    local input = gg.prompt({L("Enter the maximum winning streak to be modified:")}, {"0"}, {"number"})
+    if not input then return _gameDataArea1() end
+    modifyMaxStreak(streakData, input[1])
+end
+
+]=]
+
+__vfs['src/function/_gameDataArea1/_modifyWinningStreakConfig.lua'] = [=[
+function readStreakData(structPtr)
+    if not structPtr or structPtr == 0 then return nil end
+    local streakData = {
+        key = gg.getValues({{address = structPtr + 0x6AC, flags = 4}})[1].value or 0,
+        curPtr = gg.getValues({{address = structPtr + 0x768, flags = 32}})[1].value or 0,
+        maxPtr = gg.getValues({{address = structPtr + 0x770, flags = 32}})[1].value or 0
+    }
+    streakData.curVal = streakData.curPtr ~= 0 and (gg.getValues({{address = streakData.curPtr + 0x1C, flags = 4}})[1].value or 0) or 0
+    streakData.maxVal = streakData.maxPtr ~= 0 and (gg.getValues({{address = streakData.maxPtr + 0x1C, flags = 4}})[1].value or 0) or 0
+    return streakData
+end
+
+function modifyMaxStreak(streakData, newNum)
+    if not streakData or streakData.maxPtr == 0 then return false end
+    local num = math.min(2147483647, math.max(0, math.floor(newNum or 0)))
+    gg.setValues({
+        {address = streakData.maxPtr + 0x18, flags = 4, value = streakData.key},
+        {address = streakData.maxPtr + 0x1C, flags = 4, value = num},
+        {address = streakData.maxPtr + 0x20, flags = 4, value = 0},
+        {address = streakData.maxPtr + 0x24, flags = 4, value = 0}
+    })
+    return true
+end
+]=]
+
+__vfs['src/function/_gameDataArea1/_ownVehicleTick.lua'] = [=[
+function _ownVehicleTick()
+    local subMenu = {}
+    table.insert(subMenu, {name = L("Custom vehicle tick"), value = true})
+    for _, val in ipairs(ownVehicleTickValues) do
+        table.insert(subMenu, {name = L("Set vehicle tick to " .. val), value = val})
+    end
+
+    local top = MenuRecordTable[#MenuRecordTable]
+    if not (top and top[1] == "_ownVehicleTick") then
+        table.insert(MenuRecordTable, {"_ownVehicleTick"})
+    end
+
+    local itemList = {}
+    for _, v in ipairs(subMenu) do
+        table.insert(itemList, v.name)
+    end
+    table.insert(itemList, L("Back"))
+
+    local sel = gg.choice(itemList, 0, L("Game Data Area 1\nPlease select a function"))
+    if sel == #itemList then
+        table.remove(MenuRecordTable)
+        return main()
+    end
+    if sel then
+        local target = subMenu[sel]
+        if target then
+            local path = "src/function/_ownVehicleTick/modifyVehicleTick.lua"
+            local ok = pcall(loadModule, path)
+            if ok and type(_G.modifyVehicleTick) == "function" then
+                _G.modifyVehicleTick(target.value)
+            end
+        end
+    end
+end
+]=]
+
+__vfs['src/function/_gameDataArea1/_getFakeVipMenu/_getFakeVip.lua'] = [=[
+function _getFakeVip_enabled()
+    local game_status_pointerList = gg.getValuess({{ address = getGameStatus + 0x3A8, flags = 32}})
+    if game_status_pointerList[1] == nill then
+       gg.alert(L("Pointer not found!"))
+        return _gameDataArea1()
+    end
+    local game_status_pointer = game_status_pointerList[1].value
+    if game_status_pointer == nil or game_status_pointer == 0 then 
+        return
+    end
+    local game_status_fakeVip = {{ address = game_status_pointer + 0x2C, flags = 4, value = 1}}
+    gg.setValues(game_status_fakeVip)
+    gg.addListItems(game_status_fakeVip)
+    gg.toast(L("Fake Vip Unlock Succes!"))
+end
+
+function _getFakeVip_disabled()
+    local game_status_pointerList = gg.getValuess({{ address = getGameStatus + 0x3A8, flags = 32}})
+    if game_status_pointerList[1] == nill then
+       gg.alert(L("Pointer not found!"))
+        return _gameDataArea1()
+    end
+    local game_status_pointer = game_status_pointerList[1].value
+    if game_status_pointer == nil or game_status_pointer == 0 then 
+        return
+    end
+    local game_status_fakeVip = {{ address = game_status_pointer + 0x2C, flags = 4, value = 0}}
+    gg.setValues(game_status_fakeVip)
+    gg.addListItems(game_status_fakeVip)
+    gg.toast(L("Fake Vip Unlock Succes!"))
+end
+
+
+]=]
+
+__vfs['src/function/_gameDataArea1/_ownVehicleTick/getVehicleTickBase.lua'] = [=[
+function getVehicleTickBase()
+    gg.clearResults()
+    gg.setRanges(gg.REGION_C_DATA)
+    gg.searchNumber("42C8000041200000h", gg.TYPE_DWORD)
+    local res = gg.getResults(1)
+    if #res <= 0 then
+        return nil
+    end
+    local baseAddr = res[1].address - 0x4
+    return baseAddr
+end
+
+return getVehicleTickBase
+]=]
+
+__vfs['src/function/_gameDataArea1/_ownVehicleTick/modifyVehicleTick.lua'] = [=[
+getBaseModulePath = "src/function/_ownVehicleTick/getVehicleTickBase.lua"
+getVehicleTickBase = loadModule(getBaseModulePath) or getVehicleTickBase
+
+function modifyVehicleTick(passedValue)
+    local targetAddr = getVehicleTickBase()
+    if not targetAddr then
+        gg.toast(L("Failed to acquire memory address"))
+        return
+    end
+
+    local readResult = gg.getValues({{address = targetAddr, flags = gg.TYPE_FLOAT}})
+    local currentValue = readResult[1].value
+    local applyValue = passedValue
+
+    if passedValue == true then
+        local promptRet = gg.prompt({L("Please enter vehicle tick")}, {tostring(currentValue)}, {"number"})
+        if not promptRet then
+            return _ownVehicleTick()
+        end
+        applyValue = tonumber(promptRet[1])
+        if not applyValue then
+            return
+        end
+    end
+
+    gg.setValues({{address = targetAddr, value = applyValue, flags = gg.TYPE_FLOAT}})
+    gg.toast(L("Vehicle tick set to " .. applyValue))
+end
+
+_G.modifyVehicleTick = modifyVehicleTick
 ]=]
 
 __vfs['src/getGameData/getGameStatus.lua'] = [=[
@@ -1067,6 +1322,7 @@ __vfs['src/main/main.lua'] = [=[
 function main()
     local main_menu = {
         {name = L("Debug Area"), functions = "_debugAreaTool"},
+        {name = L("Game Data Area 1"), functions = "_GameDataArea1"},
         {name = L("Modify winning streak"), functions = "_modifyWinningStreak"},
         {name = L("Exit"), functions = "_Exit"},
     }

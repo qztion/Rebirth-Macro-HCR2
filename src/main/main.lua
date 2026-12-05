@@ -1,7 +1,7 @@
 function main()
     local main_menu = {
         {name = L("Debug Area"), functions = "_debugAreaTool"},
-        {name = L("Modify winning streak"), functions = "_modifyWinningStreak"},
+        {name = L("Game Data Area 1"), functions = "_GameDataArea1"},
         {name = L("Exit"), functions = "_Exit"},
     }
     local top = MenuRecordTable[#MenuRecordTable]
@@ -12,7 +12,7 @@ function main()
     for _,v in ipairs(main_menu) do
         table.insert(itemList,v.name)
     end
-    local sel = gg.choice(itemList,0,L("[Re:macro]Modify winning streak⏫"))
+    local sel = gg.choice(itemList,0,L("[Rebirth:Macro]Welcome to Rebirth:Macro🥳"))
     if sel then
         local target = main_menu[sel]
         if target and target.functions then

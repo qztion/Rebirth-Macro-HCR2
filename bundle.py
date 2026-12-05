@@ -11,19 +11,29 @@ def escape_lua_longstr(text):
 
 def main():
     root_dir = "."
-    out_file = "Remacro_packed_all.lua"
-    skip_names = {"bundle.py", "packed_all.lua", "getAllStringsOfTheLFunction.py", "extract_vfs.lua", "lua_string_dump.lua"}
+    out_dir = os.path.join(root_dir, "lib", "bundled")
+    out_file = os.path.join(out_dir, "Remacro_packed_all.lua")
+    os.makedirs(out_dir, exist_ok=True)
+
+    skip_paths = {
+    "bundle.py",
+    "packed_all.lua",
+    "getAllStringsOfTheLFunction.py",
+    "extract_vfs.lua",
+    "lua_string_dump.lua",
+    "lib/bundled/Remacro_packed_all.lua",
+    }
     collect_files = []
 
     for dirpath, _, filenames in os.walk(root_dir):
         for fname in filenames:
             if not fname.lower().endswith(".lua"):
                 continue
-            if fname in skip_names:
-                continue
             full_path = os.path.join(dirpath, fname)
             rel_path = os.path.relpath(full_path, root_dir)
             rel_path = rel_path.replace(os.sep, "/")
+            if rel_path in skip_paths:
+                continue
             collect_files.append(rel_path)
 
     collect_files.sort(key=lambda x: 0 if x == "start.lua" else 1)

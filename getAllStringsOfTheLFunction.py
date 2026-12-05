@@ -19,9 +19,7 @@ def scan_l_strings(root_dir):
                     pass
 
     result = '''
-    --通过getAllStringsOfTheLFunction.py脚本生成
-    
-    return {\n'''
+return {\n'''
     for s in sorted(collected):
         escaped = s.replace('"', '\\"')
         result += f'    ["{escaped}"] = "{escaped}",\n'
@@ -31,7 +29,7 @@ def scan_l_strings(root_dir):
 if __name__ == "__main__":
     py_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = py_dir
-    output_file = os.path.join(py_dir, "zh_cn.lua")
+    output_file = os.path.join(py_dir, "en_us.lua")
     content = scan_l_strings(project_root)
     with open(output_file, "w", encoding="utf-8") as fw:
         fw.write(content)

@@ -24,6 +24,8 @@ if not _ok then
 	os.exit()
 end
 
+
+
 while true do
 	gg.sleep(100)
 	if gg.isVisible(true) then

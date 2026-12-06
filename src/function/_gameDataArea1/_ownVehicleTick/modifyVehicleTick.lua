@@ -1,5 +1,4 @@
-getBaseModulePath = "src/function/_ownVehicleTick/getVehicleTickBase.lua"
-getVehicleTickBase = loadModule(getBaseModulePath) or getVehicleTickBase
+getVehicleTickBase = getVehicleTickBase or loadModule("src/function/_gameDataArea1/_ownVehicleTick/getVehicleTickBase.lua")
 
 function modifyVehicleTick(passedValue)
     local targetAddr = getVehicleTickBase()
@@ -9,6 +8,7 @@ function modifyVehicleTick(passedValue)
     end
 
     local readResult = gg.getValues({{address = targetAddr, flags = gg.TYPE_FLOAT}})
+
     local currentValue = readResult[1].value
     local applyValue = passedValue
 

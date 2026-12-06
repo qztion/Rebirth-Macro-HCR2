@@ -1,11 +1,11 @@
 info = {
    project = {
        name = "Rebirth:Macro-HCR2",
-       version = "1.1",
+       version = "1.2",
        author = "Qzt",
        abbreviated_name = "re:macro",
-       internal_version = "c34a046db5a65664bb6cb27436dea64bd537122ealpha_1.1",
-       internal_version_num = "11a"
+       internal_version = "c34a046db5a65664bb6cb27436dea64bd537122ealpha_1.2",
+       internal_version_num = "12a"
    },
    game = {
        name = "Hill Climb Racing 2",
@@ -17,7 +17,7 @@ info = {
    },
    gui = {
        decorative_symbol = "⚡",
-       language = "zh_cn"
+       language = "en_us"
    },
    path = {
        grassroots_path = "/sdcard/re_macro/",

@@ -1,4 +1,4 @@
-loadModule("src/function/_modifyWinningStreakConfig.lua")
+loadModule("src/function/_gameDataArea1/_modifyWinningStreakConfig.lua")
 function _modifyWinningStreak()
     local structPtr = getGameStatus
     if not structPtr or structPtr == 0 then return main() end
@@ -11,4 +11,5 @@ function _modifyWinningStreak()
     local input = gg.prompt({L("Enter the maximum winning streak to be modified:")}, {"0"}, {"number"})
     if not input then return main() end
     modifyMaxStreak(streakData, input[1])
+    gg.toast(L("Modified Success"))
 end

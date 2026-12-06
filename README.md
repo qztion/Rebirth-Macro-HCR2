@@ -12,7 +12,7 @@ This project is for learning and communication purposes only.
 **Current Version：1.2**
 
 ## 项目简介
-运行于 **GameGuardian（GG修改器）Lua** 环境的模块化脚本
+运行于 **GameGuardianLua** 环境的模块化脚本
 Macro Azure 重生版脚本项目
 
 **当前版本：1.2**

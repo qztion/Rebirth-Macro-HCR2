@@ -2,10 +2,12 @@
 
 > Please abide by the MIT open source license
 > 请遵守 MIT 开源协议
+> 项目仅供学习交流
 
 ## Introduction
 A modular script running under the **GameGuardian Lua** environment.
 This is the rebirth script project of Macro Azure.
+This project is for learning and communication purposes only.
 
 **Current Version：1.2**
 

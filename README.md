@@ -27,7 +27,7 @@ Macro Azure 重生版脚本项目
 
 ## 开发环境
 ### 必备运行依赖
-- GameGuardian（GG修改器）Lua 运行环境
+- GameGuardianLua 运行环境
 - Lua 5.4 解释器
 - Python 3.x 及以上版本
 

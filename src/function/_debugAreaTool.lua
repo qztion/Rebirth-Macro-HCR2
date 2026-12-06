@@ -2,6 +2,7 @@ function _debugAreaTool()
     local sub_menu = {
         {name = L("Debugging Hook decorative_stymbol menu"), functions = "_debuggingHook_decorative_stymbol_menu"},
         {name = L("Modify decorative_stymbol"), functions = "_modify_decorative_stymbol"},
+        {name = L("Github project repository"), functions = "_Github_project_repository"},
         {name = L("Get all info"), functions = "_getAll_info"},
     }
     local top = MenuRecordTable[#MenuRecordTable]

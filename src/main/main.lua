@@ -1,7 +1,10 @@
 function main()
     local main_menu = {
         {name = L("Debug Area"), functions = "_debugAreaTool"},
-        {name = L("Game Data Area 1"), functions = "_GameDataArea1"},
+        {name = L("Game Data Area 1"), functions = "_gameDataArea1"},
+        --{name = L("Game Data Area 2"), functions = "_gameDataArea2"},
+        --{name = L("Gama Data Area 3"), functions = "_gameDataArea3"},
+        --{name = L("Cup Modification Area"), functions = "_cupModificationArea"},
         {name = L("Exit"), functions = "_Exit"},
     }
     local top = MenuRecordTable[#MenuRecordTable]

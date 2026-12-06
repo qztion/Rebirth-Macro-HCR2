@@ -1,11 +1,11 @@
 info = {
    project = {
        name = "Rebirth:Macro-HCR2",
-       version = "1.0",
+       version = "1.1",
        author = "Qzt",
        abbreviated_name = "re:macro",
-       internal_version = "c34a046db5a65664bb6cb27436dea64bd537122ealpha_1.0",
-       internal_version_num = "10a"
+       internal_version = "c34a046db5a65664bb6cb27436dea64bd537122ealpha_1.1",
+       internal_version_num = "11a"
    },
    game = {
        name = "Hill Climb Racing 2",

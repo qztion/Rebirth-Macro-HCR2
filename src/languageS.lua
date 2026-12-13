@@ -86,16 +86,21 @@ function L(translationKey)
     return translationKey
 end
 
-function openLanguageSelectDialog()
+function openLanguageSelectDialog(enableFileCheck)
+    if enableFileCheck == nil then
+        enableFileCheck = true
+    end
     local checkPath = "/sdcard/re_macro/configs/language.cfg"
-    local f = io.open(checkPath, "r")
     local valid = false
-    if f then
-        local content = f:read("*a")
-        f:close()
-        local trimContent = content:match("^%s*(.*)%s*$")
-        if trimContent and trimContent ~= "" then
-            valid = true
+    if enableFileCheck then
+        local f = io.open(checkPath, "r")
+        if f then
+            local content = f:read("*a")
+            f:close()
+            local trimContent = content:match("^%s*(.*)%s*$")
+            if trimContent and trimContent ~= "" then
+                valid = true
+            end
         end
     end
     if valid then
@@ -114,9 +119,18 @@ function openLanguageSelectDialog()
         local flagEmoji = qingzhuo.characterToFlagConversion(flagInput)
         table.insert(displayItems, langDisplayNames[idx].." ("..regionPart..") "..flagEmoji)
     end
+    local exitText = enableFileCheck and "Exit" or "Back"
+    table.insert(displayItems,exitText)
     local selectedIdx = gg.choice(displayItems, 0, L("Please select a language"))
     if selectedIdx == nil then
         return
+    end
+    if selectedIdx == #displayItems then
+        if enableFileCheck then
+            os.exit()
+        else
+            return
+        end
     end
     local targetLang = backendLangCodes[selectedIdx]
     if targetLang ~= nil then

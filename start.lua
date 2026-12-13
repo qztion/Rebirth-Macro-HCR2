@@ -19,6 +19,7 @@ loadModule = function(name)
 end
 
 local _ok, _err = pcall(loadModule, "core/Initialize_allocation.lua")
+loadModule("src/main/main.lua")
 if not _ok then
 	gg.alert("Errors: Initialization module missing\n\n" .. tostring(_err))
 	os.exit()
@@ -38,3 +39,4 @@ while true do
 		end
 	end
 end
+

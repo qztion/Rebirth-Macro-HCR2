@@ -1,9 +1,10 @@
-base_dir = "core/module/tool/qingzhuo/"
-base_dir_boot = "core/module/tool/boot/"
-for _, base_name in ipairs(module_name_list) do
-	pcall(loadModule, base_dir .. base_name .. ".lua")
+base_dir_qingzhuo = "core/module/tool/tools/qingzhuo/"
+base_dir_get = "core/module/tool/tools/get/"
+for _, base_name_qingzhuo in ipairs(module_name_list_qingzhuo) do
+	pcall(loadModule, base_dir_qingzhuo .. base_name_qingzhuo .. ".lua")
 end
 
---[[for _, base_name_boot in ipairs(module_name_list_boot) do
-	pcall(loadModule, base_dir2 .. base_name_boot .. ".lua")
-end]]
+--[[for _, base_name_get in ipairs(module_name_list_get) do
+	pcall(loadModule, base_dir_get .. base_name_get .. ".lua")
+end
+]]

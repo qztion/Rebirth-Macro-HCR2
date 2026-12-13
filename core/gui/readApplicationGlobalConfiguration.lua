@@ -6,6 +6,6 @@ function readApplicationGlobalConfiguration()
         fileHandle:close()
         info.gui.decorative_symbol = loadedSymbolContent
     else
-        info.gui.decorative_symbol = "⚡"
+        info.gui.decorative_symbol = info.gui.decorative_symbol
     end
 end

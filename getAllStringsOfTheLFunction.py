@@ -1,12 +1,19 @@
 import re
 import os
 
+BLACKLIST = {
+    "bundle_compile.lua",
+}
+
 def scan_l_strings(root_dir):
     pattern = re.compile(r'\bL\s*\(\s*["\'](.*?)["\']\s*\)')
     collected = set()
 
     for dirpath, _, filenames in os.walk(root_dir):
         for name in filenames:
+            if name in BLACKLIST:
+                print("skip:", os.path.join(dirpath, name))
+                continue
             if name.lower().endswith(".lua"):
                 full_path = os.path.join(dirpath, name)
                 try:

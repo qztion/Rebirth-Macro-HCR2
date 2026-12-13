@@ -3,6 +3,14 @@ function _debugAreaTool()
         {name = L("Debugging Hook decorative_stymbol menu"), functions = "_debuggingHook_decorative_stymbol_menu"},
         {name = L("Modify decorative_stymbol"), functions = "_modify_decorative_stymbol"},
         {name = L("Github project repository"), functions = "_Github_project_repository"},
+        {name = L("Compile Script Tool"), functions = "_compile_script_tool"},
+        {name = L("Compile Script Tool (plus)"), functions = "_compile_script_tool_plus"},
+        {name = L("Select language"), functions = "_selectLanguage"},
+        {name = L("Base64 encode"), functions = "_base64_encode"},
+        {name = L("Base64 decode"), functions = "_base64_decode"},
+        {name = L("String to hex"), functions = "_str_to_hex"},
+        {name = L("Hex to string"), functions = "_hex_to_str"},
+        {name = L("Base address offset calculation"), functions = "_base_address_offset"},
         {name = L("Get all info"), functions = "_getAll_info"},
     }
     local top = MenuRecordTable[#MenuRecordTable]

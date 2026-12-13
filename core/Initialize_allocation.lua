@@ -8,27 +8,30 @@ TagVariablesInTheBackgroundOfTheLoopMenu = 0
 MenuRecordTable = {}
 
 
-module_name_list = {
+module_name_list_qingzhuo = {
 	"getAllStringsDeep",
 	"base64Encode-base64Decode",
 	"strToHex-hexToStr",
 	"searchNumberModify",
 	"createFolder",
+	"baseAddressModification",
 	"findFunction",
 	"executeFunction",
 	"tableToString",
 	"get_info_getDump",
-	"characterToFlagConversion"
+	"characterToFlagConversion",
+	"encryptWriteReadFunctionEncapsulationGroup",
+	"requireClass",
+	"stringToAob",
+	"readBulk",
+	"isValidPtr"
 }
 
---[[module_name_list_boot = {
-	"application_process_check",
-	"memory_judgment",
-	"boot_decryption",
-	"boot_encryption"
-	"load_mod",
-}]]
+module_name_list_get = {}
 
+cd = {
+    fake_skin_offset = 0x173F9C0,
+}
 
 
 
@@ -37,7 +40,6 @@ loadModule("core/info/info.lua")
 loadModule("core/info/get_info.lua")
 loadModule("src/configs/link/main_link.lua")
 loadModule("core/module/tool/master_control.lua")
-loadModule("core/module/tool/boot/load_mod.lua")
 loadModule("core/gui/master_control.lua")
 loadModule("src/languageS.lua")
 loadModule("src/getGameData/getGameStatus.lua")
@@ -55,5 +57,4 @@ qingzhuo.createFolder(info.path.offset)
 qingzhuo.createFolder(info.path.mods)
 
 getGameStatus = getGameStatus() or nil
-
 

@@ -1,5 +1,8 @@
 --请使用lua 5.4运行
 --请不请使用gg环境下的该lua
+if gg ~= nil then
+    return
+end
 local FilePath = "/storage/emulated/0/FG/gentle_packed.lua"
 local OutRoot = "/storage/emulated/0/FG/vfs_dump"
 

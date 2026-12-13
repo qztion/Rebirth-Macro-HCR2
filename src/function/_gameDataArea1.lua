@@ -3,6 +3,8 @@ function _gameDataArea1()
         {name = L("Own vehicle tick"), functions = "_ownVehicleTick"},
         {name = L("Modify winning streak"), functions = "_modifyWinningStreak"},
         {name = L("Get Fake Vip"), functions = "_getFakeVipMenu"},
+        {name = L("Shop coin quantity"), functions = "_shopCoinQuantity"},
+        {name = L("Temporary full skin"), functions = "_temporaryFullSkin"},
         {name = L("Remove the ban"), functions = "_removeBan"},
     }
     local top = MenuRecordTable[#MenuRecordTable]

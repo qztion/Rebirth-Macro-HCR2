@@ -15,14 +15,19 @@ def main():
     out_file = os.path.join(out_dir, "Remacro_packed_all.lua")
     os.makedirs(out_dir, exist_ok=True)
 
-    skip_paths = {
-    "bundle.py",
-    "packed_all.lua",
-    "getAllStringsOfTheLFunction.py",
-    "extract_vfs.lua",
-    "lua_string_dump.lua",
-    "lib/bundled/Remacro_packed_all.lua",
+    skip_exact = {
+        "bundle.py",
+        "packed_all.lua",
+        "getAllStringsOfTheLFunction.py",
+        "extract_vfs.lua",
+        "lua_string_dump.lua",
+        "start.lua"
     }
+    skip_prefix = {
+        "tool/",
+        "lib/bundled/"
+    }
+
     collect_files = []
 
     for dirpath, _, filenames in os.walk(root_dir):
@@ -32,8 +37,18 @@ def main():
             full_path = os.path.join(dirpath, fname)
             rel_path = os.path.relpath(full_path, root_dir)
             rel_path = rel_path.replace(os.sep, "/")
-            if rel_path in skip_paths:
+
+            skip = False
+            if rel_path in skip_exact:
+                skip = True
+            else:
+                for p in skip_prefix:
+                    if rel_path.startswith(p):
+                        skip = True
+                        break
+            if skip:
                 continue
+
             collect_files.append(rel_path)
 
     collect_files.sort(key=lambda x: 0 if x == "start.lua" else 1)
@@ -52,13 +67,14 @@ def main():
         safe_text = escape_lua_longstr(content)
         lines.append(f'__vfs[{repr(rel_path)}] = [=[')
         lines.append(safe_text)
-        lines.append(']=]')
+        lines.append("]=]")
         lines.append("")
 
     loadmodule_code = '''
 local _scriptDir   = gg.getFile():match("(.*/)") or ""
 local _moduleCache = {}
 local _moduleLoaded = {}
+MenuRecordTable = {}
 
 loadModule = function(name)
 	local key = name:gsub("^%./", "")
@@ -94,10 +110,24 @@ end
     lines.append(loadmodule_code)
 
     entry_code = '''
-local entry = __vfs["start.lua"]
-local main_chunk = load(entry, "vfs:start.lua")
-if main_chunk then
-    main_chunk()
+local _ok, _err = pcall(loadModule, "core/Initialize_allocation.lua")
+loadModule("src/main/main.lua")
+if not _ok then
+	gg.alert("Errors: Initialization module missing\\n\\n" .. tostring(_err))
+	os.exit()
+end
+
+while true do
+	gg.sleep(100)
+	if gg.isVisible(true) then
+		gg.setVisible(false)
+		local lastFunctionMenu = MenuRecordTable[#MenuRecordTable]
+		if lastFunctionMenu then
+			qingzhuo.executeFunction(lastFunctionMenu[1], lastFunctionMenu[2])
+		else
+			main()
+		end
+	end
 end
 '''
     lines.append(entry_code)

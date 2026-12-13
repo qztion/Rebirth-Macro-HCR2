@@ -1,25 +1,8 @@
-## 目录简要说明
-| 路径 | 用途 |
-| ---- | ---- |
-| `core/` | 核心底层模块，GUI、信息读取、工具函数 |
-| `core/gui` | 弹窗、选择框、提示、控件等界面组件 |
-| `core/info` | 基础信息获取 |
-| `core/module/tool` | qingzhuo工具集、启动加载器、通用处理脚本 |
-| `src/configs/lang` | 多语言配置：德、英、西、法、日、韩、俄、简中、港繁、台繁 |
-| `src/configs/link` | 链接配置 |
-| `src/function` | 功能分区：退出、调试工具、游戏数据修改模块 |
-| `src/getGameData` | 游戏状态读取 |
-| `src/main` | 程序入口主逻辑 |
-| `lib/` | 打包后文件所在处 |
-| `*.py` | 打包、字符串提取、结构生成辅助脚本 |
-| `start.lua` | 启动入口 |
- 
-*当前为初始版本*
-
 ./
 ├── LICENSE
 ├── README.md
 ├── bundle.py
+├── bundle_compile.lua
 ├── core
 │   ├── Initialize_allocation.lua
 │   ├── gui
@@ -40,24 +23,33 @@
 │           ├── boot
 │           │   └── load_mod.lua
 │           ├── master_control.lua
-│           └── qingzhuo
-│               ├── base64Encode-base64Decode.lua
-│               ├── characterToFlagConversion.lua
-│               ├── createFolder.lua
-│               ├── executeFunction.lua
-│               ├── findFunction.lua
-│               ├── getAllStringsDeep.lua
-│               ├── get_info_getDump.lua
-│               ├── load_mod.lua
-│               ├── searchNumberModify.lua
-│               ├── strToHex-hexToStr.lua
-│               └── tableToString.lua
+│           └── tools
+│               ├── get
+│               └── qingzhuo
+│                   ├── base64Encode-base64Decode.lua
+│                   ├── baseAddressModification.lua
+│                   ├── characterToFlagConversion.lua
+│                   ├── createFolder.lua
+│                   ├── encryptWriteReadFunctionEncapsulationGroup.lua
+│                   ├── executeFunction.lua
+│                   ├── findFunction.lua
+│                   ├── getAllStringsDeep.lua
+│                   ├── get_info_getDump.lua
+│                   ├── isValidPtr.lua
+│                   ├── readBulk.lua
+│                   ├── requireClass.lua
+│                   ├── searchNumberModify.lua
+│                   ├── strToHex-hexToStr.lua
+│                   ├── stringToAob.lua
+│                   └── tableToString.lua
 ├── extract_vfs.lua
 ├── getAllStringsOfTheLFunction.py
 ├── lib
 │   └── bundled
+│       ├── Remacro_packed_all.lua
+│       ├── Remacro_packed_all_vfc.lua
 │       └── notice.md
-├── lua_string_dump.lua
+├── push.bat
 ├── src
 │   ├── configs
 │   │   ├── lang
@@ -77,9 +69,19 @@
 │   │   ├── _Exit.lua
 │   │   ├── _debugAreaTool
 │   │   │   ├── _Github_project_repository.lua
+│   │   │   ├── _base64_decode.lua
+│   │   │   ├── _base64_encode.lua
+│   │   │   ├── _base_address_offset.lua
+│   │   │   ├── _base_address_offset_helper.lua
+│   │   │   ├── _compile_script_tool.lua
+│   │   │   ├── _compile_script_tool_plus.lua
+│   │   │   ├── _debugAreaToolHelper.lua
 │   │   │   ├── _debuggingHook_decorative_stymbol_menu.lua
 │   │   │   ├── _getAll_info.lua
-│   │   │   └── _modify_decorative_stymbol.lua
+│   │   │   ├── _hex_to_str.lua
+│   │   │   ├── _modify_decorative_stymbol.lua
+│   │   │   ├── _selectLanguage.lua
+│   │   │   └── _str_to_hex.lua
 │   │   ├── _debugAreaTool.lua
 │   │   ├── _gameDataArea1
 │   │   │   ├── _getFakeVipMenu
@@ -94,12 +96,20 @@
 │   │   │   │   └── ownVehicleTickValues.lua
 │   │   │   ├── _ownVehicleTick.lua
 │   │   │   ├── _removeBan
-│   │   │   │   ├── _removeBan_core.lua
-│   │   │   │   └── clause.lua
-│   │   │   └── _removeBan.lua
+│   │   │   │   └── _removeBan_core.lua
+│   │   │   ├── _removeBan.lua
+│   │   │   ├── _shopCoinQuantity
+│   │   │   │   └── _getCoinData.lua
+│   │   │   ├── _shopCoinQuantity.lua
+│   │   │   ├── _temporaryFullSkin
+│   │   │   │   ├── _temporaryFullSkin_disable.lua
+│   │   │   │   ├── _temporaryFullSkin_disable_general.lua
+│   │   │   │   ├── _temporaryFullSkin_enable.lua
+│   │   │   │   └── _temporaryFullSkin_enable_general.lua
+│   │   │   └── _temporaryFullSkin.lua
 │   │   ├── _gameDataArea1.lua
 │   │   ├── _gameDataArea2.lua
-│   │   ├── gameDataArea3.lua
+│   │   ├── _gameDataArea3.lua
 │   │   └── ownVehicleTickValues.lua
 │   ├── getGameData
 │   │   └── getGameStatus.lua
@@ -107,6 +117,13 @@
 │   └── main
 │       └── main.lua
 ├── start.lua
-├── structure.md
-└── structure_tree.py
-
+├── structure_tree.py
+└── tool
+    ├── GameGuardian_102.1_and_101.1_Lua_开发手册.md
+    └── bundle_compile_configs
+        └── lang
+            ├── cn.json
+            ├── jp.json
+            ├── kr.json
+            ├── ru.json
+            └── us.json

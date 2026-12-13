@@ -2,15 +2,21 @@
 
 > Please abide by the MIT open source license
 > 请遵守 MIT 开源协议
+> 项目仅供学习交流
 
 ## Introduction
 A modular script running under the **GameGuardian Lua** environment.
 This is the rebirth script project of Macro Azure.
+This project is for learning and communication purposes only.
 
 **Current Version：1.2**
 
 ## 项目简介
+<<<<<<< HEAD
 运行于 **GameGuardian Lua** 环境的模块化脚本
+=======
+运行于 **GameGuardianLua** 环境的模块化脚本
+>>>>>>> b8e4858f06f3136d2741d581bea870ed82a9d34d
 Macro Azure 重生版脚本项目
 
 **当前版本：1.2**
@@ -25,7 +31,11 @@ Macro Azure 重生版脚本项目
 
 ## 开发环境
 ### 必备运行依赖
+<<<<<<< HEAD
 - GameGuardian Lua 运行环境
+=======
+- GameGuardianLua 运行环境
+>>>>>>> b8e4858f06f3136d2741d581bea870ed82a9d34d
 - Lua 5.4 解释器
 - Python 3.x 及以上版本
 

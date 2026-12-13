@@ -9,7 +9,7 @@ A modular script running under the **GameGuardian Lua** environment.
 This is the rebirth script project of Macro Azure.
 This project is for learning and communication purposes only.
 
-**Current Version：1.2**
+**Current Version：1.3**
 
 ## 项目简介
 <<<<<<< HEAD
@@ -19,7 +19,7 @@ This project is for learning and communication purposes only.
 >>>>>>> b8e4858f06f3136d2741d581bea870ed82a9d34d
 Macro Azure 重生版脚本项目
 
-**当前版本：1.2**
+**当前版本：1.3**
 
 ---
 
